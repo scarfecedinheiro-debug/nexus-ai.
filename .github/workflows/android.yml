@@ -27,7 +27,7 @@ jobs:
 
       - name: Extrair projeto
         run: |
-          unzip -q NEXUS_AI_Android_Projeto.zip
+          unzip -q "NEXUS_AI_Android_Projeto (1).zip"
           cp -R nexus_ai_app/. .
 
       - name: Instalar dependências
