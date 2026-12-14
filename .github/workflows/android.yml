@@ -30,8 +30,14 @@ jobs:
           node-version: '20'
 
       - name: Extrair projeto
-        run: |
-          unzip -q "NEXUS_AI_Android_Projeto (1).zip"
+        run: |ZIP_FILE=$(find . -maxdepth 1 -name 'NEXUS_AI_Android_Projeto*.zip' -print -quit)
+if [ -z "$ZIP_FILE" ]; then
+  echo "Arquivo ZIP não encontrado"
+  ls -la
+  exit 1
+fi
+unzip -q "$ZIP_FILE"
+          
           cp -R nexus_ai_app/. .
 
       - name: Instalar dependências
