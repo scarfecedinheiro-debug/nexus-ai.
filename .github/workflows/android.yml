@@ -14,11 +14,15 @@ jobs:
       - name: Baixar arquivos
         uses: actions/checkout@v4
 
-      - name: Preparar Java
-        uses: actions/setup-java@v4
+      - name:- name: Preparar Java
+  uses: actions/setup-java@v4
+  with:
+    distribution: temurin
+    java-version: '21'
+        uses:
         with:
-          distribution: temurin
-          java-version: '17'
+          distribution: 
+          java-version: 
 
       - name: Preparar Node
         uses: actions/setup-node@v4
